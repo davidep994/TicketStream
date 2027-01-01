@@ -1,0 +1,96 @@
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">T</div>
+      <div><strong>TicketStream</strong><span>Real-time seat reservation</span></div>
+    </div>
+    <div class="session" *ngIf="user">
+      <span>{{ user.displayName }} · {{ user.role }}</span>
+      <button class="ghost" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <p class="notice success" *ngIf="message">{{ message }}</p>
+  <p class="notice error" *ngIf="error">{{ error }}</p>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">One seat. One winner.</p>
+      <h1>Real-time seats without double booking.</h1>
+      <p>Redis locks hold your seat for five minutes. WebSocket updates show every lock and sale instantly. Payment confirmation is transactional and idempotent.</p>
+      <div class="badges"><span>Redis SET NX</span><span>WebSocket</span><span>JWT</span><span>PostgreSQL</span></div>
+    </div>
+    <form class="card auth" *ngIf="!user" (ngSubmit)="submitAuth()">
+      <div class="tabs">
+        <button type="button" [class.active]="mode === 'login'" (click)="mode = 'login'">Login</button>
+        <button type="button" [class.active]="mode === 'register'" (click)="mode = 'register'">Register</button>
+      </div>
+      <label *ngIf="mode === 'register'">Name<input [(ngModel)]="authForm.displayName" name="displayName" required></label>
+      <label>Email<input [(ngModel)]="authForm.email" name="email" type="email" required></label>
+      <label>Password<input [(ngModel)]="authForm.password" name="password" type="password" required minlength="10"></label>
+      <label *ngIf="mode === 'register'">Role
+        <select [(ngModel)]="authForm.role" name="role">
+          <option value="CUSTOMER">Customer</option>
+          <option value="ORGANIZER">Organizer</option>
+        </select>
+      </label>
+      <button class="primary" [disabled]="loading">{{ loading ? 'Working…' : (mode === 'register' ? 'Create account' : 'Login') }}</button>
+    </form>
+    <div class="card account" *ngIf="user">
+      <h2>My reservations</h2>
+      <p *ngIf="!reservations.length">No reservations yet. Choose an available seat.</p>
+      <p *ngFor="let reservation of reservations">
+        <strong>{{ reservation.seatLabel }}</strong> · {{ reservation.status }} · CHF {{ reservation.totalAmount }}
+      </p>
+    </div>
+  </section>
+
+  <section class="events" *ngIf="events.length">
+    <button class="event" *ngFor="let event of events" [class.active]="selectedEvent?.id === event.id" (click)="selectEvent(event)">
+      <strong>{{ event.name }}</strong>
+      <span>{{ event.venue }} · {{ event.city }} · {{ event.startsAt | date:'dd MMM yyyy, HH:mm' }}</span>
+      <small>{{ event.availableSeats }} / {{ event.totalSeats }} available</small>
+    </button>
+  </section>
+
+  <section class="card venue" *ngIf="selectedEvent">
+    <div class="venue-head">
+      <div>
+        <h2>{{ selectedEvent.name }}</h2>
+        <p>{{ selectedEvent.description }}</p>
+      </div>
+      <div class="legend">
+        <span><i class="available"></i>Available {{ count('AVAILABLE') }}</span>
+        <span><i class="locked"></i>Locked {{ count('LOCKED') }}</span>
+        <span><i class="sold"></i>Sold {{ count('SOLD') }}</span>
+      </div>
+    </div>
+
+    <div class="screen">SCREEN</div>
+    <div class="seat-map">
+      <div class="seat-row" *ngFor="let row of rows()">
+        <span class="row-label">{{ row.label }}</span>
+        <button
+          *ngFor="let seat of row.seats"
+          class="seat"
+          [attr.data-status]="seat.status"
+          [class.mine]="hold?.seatId === seat.id"
+          [disabled]="seat.status !== 'AVAILABLE' || !!hold || loading"
+          [title]="seat.label + ' · CHF ' + seat.price + ' · ' + seat.status"
+          (click)="chooseSeat(seat)">
+          {{ seat.seatNumber }}
+        </button>
+        <span class="row-label">{{ row.label }}</span>
+      </div>
+    </div>
+
+    <div class="checkout" *ngIf="hold">
+      <div>
+        <strong>Seat {{ hold.seatLabel }} held</strong>
+        <span>CHF {{ hold.totalAmount }} · expires in {{ secondsLeft }}s</span>
+      </div>
+      <button class="ghost" (click)="release()">Release</button>
+      <button class="primary" [disabled]="loading" (click)="confirm()">Pay demo CHF {{ hold.totalAmount }}</button>
+    </div>
+  </section>
+</main>

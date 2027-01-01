@@ -14,6 +14,7 @@ TicketStream prevents double booking when many people try to reserve the same se
 - Organizer/customer registration, BCrypt login and JWT roles
 - Redis seat holds with owner token, TTL, safe release and WebSocket updates
 - Simulated payment with transactional, idempotent seat confirmation
+- Angular seat-map dashboard with countdown and WebSocket updates
 - Spring Boot 4.2 and Java 21
 
 ## Target architecture
@@ -41,6 +42,16 @@ Copy `.env.example` to `.env`, set local values, start infrastructure with Docke
 .\mvnw.cmd spring-boot:run
 ```
 
+## Frontend
+
+```powershell
+cd frontend
+npm install
+npm start
+```
+
+Open `http://localhost:4200`. The dashboard talks to the backend on `http://localhost:8083` during local development.
+
 ## Roadmap
 
 - [x] Phase 1: professional foundations, README and CI
@@ -48,7 +59,7 @@ Copy `.env.example` to `.env`, set local values, start infrastructure with Docke
 - [x] Phase 3: users, JWT and ownership
 - [x] Phase 4: Redis lock owner, expiry, release and WebSocket updates
 - [x] Phase 5: simulated payment and idempotent confirmation
-- [ ] Phase 6: Angular seat-map dashboard
+- [x] Phase 6: Angular seat-map dashboard
 - [ ] Phase 7: deployment and portfolio release
 
 ## Author
