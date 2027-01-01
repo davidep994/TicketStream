@@ -78,11 +78,13 @@ public class EventService {
     @Transactional(readOnly = true)
     public List<SeatResponse> seats(Long eventId) {
         requireEvent(eventId);
-        return seatRepository.findAllByEventIdOrderByRowLabelAscSeatNumberAsc(eventId)
-                .stream()
+        List<Seat> seats = seatRepository.findAllByEventIdOrderByRowLabelAscSeatNumberAsc(eventId);
+        java.util.Set<Long> locked = seatLockService.lockedSeatIds(
+                eventId, seats.stream().map(Seat::getId).toList());
+        return seats.stream()
                 .map(seat -> SeatResponse.from(seat,
                         seat.getStatus() == SeatStatus.SOLD ? "SOLD"
-                                : seatLockService.isLocked(eventId, seat.getId()) ? "LOCKED" : "AVAILABLE"))
+                                : locked.contains(seat.getId()) ? "LOCKED" : "AVAILABLE"))
                 .toList();
     }
 

@@ -23,6 +23,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.UUID;
 
 @Service
@@ -113,12 +116,19 @@ public class SeatLockService {
                 .stream().map(SeatHoldResponse::from).toList();
     }
 
-    public String currentLockValue(Long eventId, Long seatId) {
-        return redisTemplate.opsForValue().get(lockKey(eventId, seatId));
-    }
-
     public boolean isLocked(Long eventId, Long seatId) {
         return Boolean.TRUE.equals(redisTemplate.hasKey(lockKey(eventId, seatId)));
+    }
+
+    public Set<Long> lockedSeatIds(Long eventId, List<Long> seatIds) {
+        if (seatIds.isEmpty()) return Set.of();
+        List<String> keys = seatIds.stream().map(seatId -> lockKey(eventId, seatId)).toList();
+        List<String> values = redisTemplate.opsForValue().multiGet(keys);
+        if (values == null) return Set.of();
+        return IntStream.range(0, seatIds.size())
+                .filter(index -> values.get(index) != null)
+                .mapToObj(seatIds::get)
+                .collect(Collectors.toSet());
     }
 
     public String lockKey(Long eventId, Long seatId) {

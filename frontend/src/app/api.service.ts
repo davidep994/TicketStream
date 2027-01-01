@@ -11,7 +11,7 @@ export interface PaymentResponse { paymentId: number; reservationId: number; sea
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   readonly baseUrl = window.location.hostname === 'localhost' ? 'http://localhost:8083/api' : '/api';
-  readonly wsUrl = window.location.hostname === 'localhost' ? 'http://localhost:8083/ws' : `${window.location.origin}/ws`;
+  readonly wsUrl = window.location.hostname === 'localhost' ? 'ws://localhost:8083/ws' : `wss://${window.location.host}/ws`;
 
   constructor(private http: HttpClient) {}
 

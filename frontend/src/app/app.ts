@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Client } from '@stomp/stompjs';
-import SockJS from 'sockjs-client';
 import { ApiService, AuthResponse, EventResponse, HoldResponse, SeatResponse } from './api.service';
 
 @Component({
@@ -191,7 +190,7 @@ export class App implements OnInit, OnDestroy {
   private connectWebSocket(eventId: number): void {
     this.stomp?.deactivate();
     this.stomp = new Client({
-      webSocketFactory: () => new SockJS(this.api.wsUrl),
+      brokerURL: this.api.wsUrl,
       reconnectDelay: 5000,
       onConnect: () => {
         this.stomp?.subscribe(`/topic/events/${eventId}/seats`, message => {
