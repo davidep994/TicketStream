@@ -8,7 +8,9 @@ TicketStream prevents double booking when many people try to reserve the same se
 
 - Redis `SET NX` seat locks with a five-minute TTL
 - WebSocket/STOMP seat-status broadcasts
-- PostgreSQL persistence planned for events, seats and reservations
+- PostgreSQL persistence for events, seats and reservations
+- Generated seat maps with prices and availability
+- Synthetic Zurich Film Night demo event
 - Spring Boot 4.2 and Java 21
 
 ## Target architecture
@@ -39,7 +41,7 @@ Copy `.env.example` to `.env`, set local values, start infrastructure with Docke
 ## Roadmap
 
 - [x] Phase 1: professional foundations, README and CI
-- [ ] Phase 2: persistent events, seats and reservations
+- [x] Phase 2: persistent events, seats and reservations
 - [ ] Phase 3: users, JWT and ownership
 - [ ] Phase 4: Redis lock owner, expiry, release and WebSocket updates
 - [ ] Phase 5: simulated payment and idempotent confirmation
