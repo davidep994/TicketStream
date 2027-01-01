@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Client } from '@stomp/stompjs';
@@ -32,7 +32,7 @@ export class App implements OnInit, OnDestroy {
   private timer: any;
   private stomp: Client | null = null;
 
-  constructor(private api: ApiService) {}
+  constructor(private api: ApiService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.user = this.api.session();
@@ -58,10 +58,12 @@ export class App implements OnInit, OnDestroy {
         this.loading = false;
         this.message = `Welcome, ${auth.displayName}`;
         this.loadReservations();
+        this.cdr.detectChanges();
       },
       error: err => {
         this.loading = false;
         this.error = err.error?.message ?? 'Authentication failed';
+        this.cdr.detectChanges();
       }
     });
   }
@@ -78,8 +80,9 @@ export class App implements OnInit, OnDestroy {
       next: events => {
         this.events = events;
         if (events.length) this.selectEvent(events[0]);
+        this.cdr.detectChanges();
       },
-      error: () => this.error = 'Could not load events. The demo backend may be waking up.'
+      error: () => { this.error = 'Could not load events. The demo backend may be waking up.'; this.cdr.detectChanges(); }
     });
   }
 
@@ -92,8 +95,8 @@ export class App implements OnInit, OnDestroy {
   loadSeats(): void {
     if (!this.selectedEvent) return;
     this.api.seats(this.selectedEvent.id).subscribe({
-      next: seats => this.seats = seats,
-      error: () => this.error = 'Could not load seats'
+      next: seats => { this.seats = seats; this.cdr.detectChanges(); },
+      error: () => { this.error = 'Could not load seats'; this.cdr.detectChanges(); }
     });
   }
 
@@ -119,10 +122,12 @@ export class App implements OnInit, OnDestroy {
         this.message = `Seat ${hold.seatLabel} held for you`;
         this.startCountdown(hold.expiresAt);
         this.loadSeats();
+        this.cdr.detectChanges();
       },
       error: err => {
         this.loading = false;
         this.error = err.error?.message ?? 'Seat could not be held';
+        this.cdr.detectChanges();
         this.loadSeats();
       }
     });
@@ -140,10 +145,12 @@ export class App implements OnInit, OnDestroy {
         this.loadSeats();
         this.loadEvents();
         this.loadReservations();
+        this.cdr.detectChanges();
       },
       error: err => {
         this.loading = false;
         this.error = err.error?.message ?? 'Payment failed';
+        this.cdr.detectChanges();
       }
     });
   }
@@ -156,14 +163,15 @@ export class App implements OnInit, OnDestroy {
         this.hold = null;
         clearInterval(this.timer);
         this.loadSeats();
+        this.cdr.detectChanges();
       },
-      error: err => this.error = err.error?.message ?? 'Release failed'
+      error: err => { this.error = err.error?.message ?? 'Release failed'; this.cdr.detectChanges(); }
     });
   }
 
   loadReservations(): void {
     this.api.myReservations().subscribe({
-      next: reservations => this.reservations = reservations,
+      next: reservations => { this.reservations = reservations; this.cdr.detectChanges(); },
       error: () => {}
     });
   }
@@ -176,6 +184,7 @@ export class App implements OnInit, OnDestroy {
     clearInterval(this.timer);
     const update = () => {
       this.secondsLeft = Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 1000));
+      this.cdr.detectChanges();
       if (this.secondsLeft === 0) {
         clearInterval(this.timer);
         this.hold = null;
@@ -197,6 +206,7 @@ export class App implements OnInit, OnDestroy {
           const update = JSON.parse(message.body);
           const seat = this.seats.find(candidate => candidate.id === update.seatId);
           if (seat) seat.status = update.status;
+          this.cdr.detectChanges();
         });
       }
     });
