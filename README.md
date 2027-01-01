@@ -52,6 +52,12 @@ npm start
 
 Open `http://localhost:4200`. The dashboard talks to the backend on `http://localhost:8083` during local development.
 
+## Live demo
+
+**https://tickets.davidepinna.dev**
+
+Demo login is pre-filled. Data and payments are synthetic.
+
 ## Roadmap
 
 - [x] Phase 1: professional foundations, README and CI

@@ -1,0 +1,10 @@
+{
+  "name": "ticketstream-frontend",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist/frontend/browser",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  }
+}

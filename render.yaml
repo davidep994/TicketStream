@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ticketstream-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_SSL_ENABLED
+        value: "true"
+      - key: TICKETSTREAM_DEMO_ENABLED
+        value: "true"
+      - key: TICKETSTREAM_CORS_ALLOWED_ORIGINS
+        value: https://tickets.davidepinna.dev
