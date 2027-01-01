@@ -36,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest
@@ -61,6 +62,10 @@ class PaymentServiceTests {
         when(values.setIfAbsent(anyString(), anyString(), any(Duration.class)))
                 .thenAnswer(invocation -> lockValue.compareAndSet(null, invocation.getArgument(1)));
         when(values.get(anyString())).thenAnswer(invocation -> lockValue.get());
+        when(values.multiGet(anyCollection())).thenAnswer(invocation -> {
+            java.util.Collection<?> keys = invocation.getArgument(0);
+            return keys.stream().map(key -> lockValue.get()).toList();
+        });
         when(redisTemplate.hasKey(anyString())).thenAnswer(invocation -> lockValue.get() != null);
         when(redisTemplate.execute(any(), any(), anyString()))
                 .thenAnswer(invocation -> {

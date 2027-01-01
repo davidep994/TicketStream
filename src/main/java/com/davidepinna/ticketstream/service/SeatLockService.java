@@ -127,9 +127,11 @@ public class SeatLockService {
     public Set<Long> lockedSeatIds(Long eventId, List<Long> seatIds) {
         if (seatIds.isEmpty()) return Set.of();
         List<String> keys = seatIds.stream().map(seatId -> lockKey(eventId, seatId)).toList();
-        List<String> values = redisTemplate.opsForValue().multiGet(keys);
-        if (values == null) return Set.of();
-        return IntStream.range(0, seatIds.size())
+        var operations = redisTemplate.opsForValue();
+        if (operations == null) return Set.of();
+        List<String> values = operations.multiGet(keys);
+        if (values == null || values.isEmpty()) return Set.of();
+        return IntStream.range(0, Math.min(seatIds.size(), values.size()))
                 .filter(index -> values.get(index) != null)
                 .mapToObj(seatIds::get)
                 .collect(Collectors.toSet());

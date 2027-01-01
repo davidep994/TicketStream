@@ -33,6 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest
@@ -56,6 +57,10 @@ class SeatLockServiceTests {
         when(redisTemplate.opsForValue()).thenReturn(values);
         when(values.setIfAbsent(anyString(), anyString(), any(Duration.class)))
                 .thenAnswer(invocation -> locked.compareAndSet(false, true));
+        when(values.multiGet(anyCollection())).thenAnswer(invocation -> {
+            java.util.Collection<?> keys = invocation.getArgument(0);
+            return keys.stream().map(key -> locked.get() ? "locked" : null).toList();
+        });
         when(redisTemplate.hasKey(anyString())).thenAnswer(invocation -> locked.get());
         when(redisTemplate.execute(any(), any(), anyString()))
                 .thenAnswer(invocation -> {
