@@ -1,6 +1,6 @@
-package com.example.ticketstream.controller;
+package com.davidepinna.ticketstream.controller;
 
-import com.example.ticketstream.service.SeatService;
+import com.davidepinna.ticketstream.service.SeatService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

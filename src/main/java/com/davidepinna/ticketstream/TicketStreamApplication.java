@@ -1,13 +1,13 @@
-package com.example.ticketstream;
+package com.davidepinna.ticketstream;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class TicketstreamApplication {
+public class TicketStreamApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(TicketstreamApplication.class, args);
+		SpringApplication.run(TicketStreamApplication.class, args);
 	}
 
 }

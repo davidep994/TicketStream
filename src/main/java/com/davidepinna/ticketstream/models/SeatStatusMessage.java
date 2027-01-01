@@ -1,4 +1,4 @@
-package com.example.ticketstream.models;
+package com.davidepinna.ticketstream.models;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

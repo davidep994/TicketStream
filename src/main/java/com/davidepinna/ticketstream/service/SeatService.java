@@ -1,6 +1,6 @@
-package com.example.ticketstream.service;
+package com.davidepinna.ticketstream.service;
 
-import com.example.ticketstream.models.SeatStatusMessage;
+import com.davidepinna.ticketstream.models.SeatStatusMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
