@@ -52,6 +52,16 @@ npm start
 
 Open `http://localhost:4200`. The dashboard talks to the backend on `http://localhost:8083` during local development.
 
+## Screenshots
+
+### Login
+
+![TicketStream login](docs/screenshots/login.png)
+
+### Real-time seat map
+
+![TicketStream seat map](docs/screenshots/seat-map.png)
+
 ## Live demo
 
 **https://tickets.davidepinna.dev**
@@ -66,7 +76,7 @@ Demo login is pre-filled. Data and payments are synthetic.
 - [x] Phase 4: Redis lock owner, expiry, release and WebSocket updates
 - [x] Phase 5: simulated payment and idempotent confirmation
 - [x] Phase 6: Angular seat-map dashboard
-- [ ] Phase 7: deployment and portfolio release
+- [x] Phase 7: deployment and portfolio release
 
 ## Author
 
