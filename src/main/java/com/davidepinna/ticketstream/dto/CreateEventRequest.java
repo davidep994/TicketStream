@@ -1,0 +1,22 @@
+package com.davidepinna.ticketstream.dto;
+
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+public record CreateEventRequest(
+        @NotBlank String name,
+        @NotBlank String venue,
+        @NotBlank String city,
+        @NotNull @Future Instant startsAt,
+        String description,
+        @Min(1) @Max(26) int rows,
+        @Min(1) @Max(40) int seatsPerRow,
+        @NotNull @DecimalMin("0.01") BigDecimal seatPrice
+) {}
