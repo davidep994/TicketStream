@@ -113,6 +113,10 @@ public class SeatLockService {
                 .stream().map(SeatHoldResponse::from).toList();
     }
 
+    public String currentLockValue(Long eventId, Long seatId) {
+        return redisTemplate.opsForValue().get(lockKey(eventId, seatId));
+    }
+
     public boolean isLocked(Long eventId, Long seatId) {
         return Boolean.TRUE.equals(redisTemplate.hasKey(lockKey(eventId, seatId)));
     }

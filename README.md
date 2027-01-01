@@ -13,6 +13,7 @@ TicketStream prevents double booking when many people try to reserve the same se
 - Synthetic Zurich Film Night demo event
 - Organizer/customer registration, BCrypt login and JWT roles
 - Redis seat holds with owner token, TTL, safe release and WebSocket updates
+- Simulated payment with transactional, idempotent seat confirmation
 - Spring Boot 4.2 and Java 21
 
 ## Target architecture
@@ -46,7 +47,7 @@ Copy `.env.example` to `.env`, set local values, start infrastructure with Docke
 - [x] Phase 2: persistent events, seats and reservations
 - [x] Phase 3: users, JWT and ownership
 - [x] Phase 4: Redis lock owner, expiry, release and WebSocket updates
-- [ ] Phase 5: simulated payment and idempotent confirmation
+- [x] Phase 5: simulated payment and idempotent confirmation
 - [ ] Phase 6: Angular seat-map dashboard
 - [ ] Phase 7: deployment and portfolio release
 
