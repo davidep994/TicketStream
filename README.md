@@ -11,6 +11,7 @@ TicketStream prevents double booking when many people try to reserve the same se
 - PostgreSQL persistence for events, seats and reservations
 - Generated seat maps with prices and availability
 - Synthetic Zurich Film Night demo event
+- Organizer/customer registration, BCrypt login and JWT roles
 - Spring Boot 4.2 and Java 21
 
 ## Target architecture
@@ -42,7 +43,7 @@ Copy `.env.example` to `.env`, set local values, start infrastructure with Docke
 
 - [x] Phase 1: professional foundations, README and CI
 - [x] Phase 2: persistent events, seats and reservations
-- [ ] Phase 3: users, JWT and ownership
+- [x] Phase 3: users, JWT and ownership
 - [ ] Phase 4: Redis lock owner, expiry, release and WebSocket updates
 - [ ] Phase 5: simulated payment and idempotent confirmation
 - [ ] Phase 6: Angular seat-map dashboard

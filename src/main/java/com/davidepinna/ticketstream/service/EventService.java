@@ -9,6 +9,8 @@ import com.davidepinna.ticketstream.model.Seat;
 import com.davidepinna.ticketstream.model.SeatStatus;
 import com.davidepinna.ticketstream.repository.EventRepository;
 import com.davidepinna.ticketstream.repository.SeatRepository;
+import com.davidepinna.ticketstream.repository.UserAccountRepository;
+import com.davidepinna.ticketstream.security.CurrentUser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,15 +22,21 @@ public class EventService {
 
     private final EventRepository eventRepository;
     private final SeatRepository seatRepository;
+    private final UserAccountRepository userAccountRepository;
+    private final CurrentUser currentUser;
 
-    public EventService(EventRepository eventRepository, SeatRepository seatRepository) {
+    public EventService(EventRepository eventRepository, SeatRepository seatRepository,
+                        UserAccountRepository userAccountRepository, CurrentUser currentUser) {
         this.eventRepository = eventRepository;
         this.seatRepository = seatRepository;
+        this.userAccountRepository = userAccountRepository;
+        this.currentUser = currentUser;
     }
 
     @Transactional
     public EventResponse create(CreateEventRequest request) {
         Event event = new Event();
+        event.setOrganizer(userAccountRepository.getReferenceById(currentUser.userId()));
         event.setName(request.name().trim());
         event.setVenue(request.venue().trim());
         event.setCity(request.city().trim());
