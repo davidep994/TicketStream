@@ -1,26 +1,33 @@
 package com.davidepinna.ticketstream.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
 
+import java.util.Arrays;
+
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
+    private final String[] allowedOrigins;
+
+    public WebSocketConfig(@Value("${ticketstream.cors.allowed-origins}") String allowedOrigins) {
+        this.allowedOrigins = Arrays.stream(allowedOrigins.split(",")).map(String::trim).toArray(String[]::new);
+    }
+
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
-        // Por aquí el servidor enviará los avisos a los clientes (ej. "/topic/seats")
         config.enableSimpleBroker("/topic");
-        // Prefijo para que los clientes envíen mensajes al servidor
         config.setApplicationDestinationPrefixes("/app");
     }
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        // Este es el punto de conexión inicial desde el Frontend (Angular/React)
-        registry.addEndpoint("/ws-cinema").setAllowedOriginPatterns("*").withSockJS();
+        registry.addEndpoint("/ws").setAllowedOrigins(allowedOrigins).withSockJS();
+        registry.addEndpoint("/ws").setAllowedOrigins(allowedOrigins);
     }
 }

@@ -11,4 +11,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     Optional<Reservation> findByIdempotencyKey(String idempotencyKey);
     boolean existsBySeatIdAndStatus(Long seatId, ReservationStatus status);
     List<Reservation> findAllByCustomerEmailIgnoreCaseOrderByCreatedAtDesc(String customerEmail);
+    List<Reservation> findAllByUserIdOrderByCreatedAtDesc(Long userId);
+    List<Reservation> findAllByStatusAndExpiresAtBefore(ReservationStatus status, java.time.Instant expiresAt);
 }

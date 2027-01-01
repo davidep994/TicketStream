@@ -24,13 +24,16 @@ public class EventService {
     private final SeatRepository seatRepository;
     private final UserAccountRepository userAccountRepository;
     private final CurrentUser currentUser;
+    private final SeatLockService seatLockService;
 
     public EventService(EventRepository eventRepository, SeatRepository seatRepository,
-                        UserAccountRepository userAccountRepository, CurrentUser currentUser) {
+                        UserAccountRepository userAccountRepository, CurrentUser currentUser,
+                        SeatLockService seatLockService) {
         this.eventRepository = eventRepository;
         this.seatRepository = seatRepository;
         this.userAccountRepository = userAccountRepository;
         this.currentUser = currentUser;
+        this.seatLockService = seatLockService;
     }
 
     @Transactional
@@ -76,7 +79,11 @@ public class EventService {
     public List<SeatResponse> seats(Long eventId) {
         requireEvent(eventId);
         return seatRepository.findAllByEventIdOrderByRowLabelAscSeatNumberAsc(eventId)
-                .stream().map(SeatResponse::from).toList();
+                .stream()
+                .map(seat -> SeatResponse.from(seat,
+                        seat.getStatus() == SeatStatus.SOLD ? "SOLD"
+                                : seatLockService.isLocked(eventId, seat.getId()) ? "LOCKED" : "AVAILABLE"))
+                .toList();
     }
 
     private EventResponse response(Event event) {
